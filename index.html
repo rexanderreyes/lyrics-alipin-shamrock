@@ -1,0 +1,126 @@
+<html>
+  <head>
+    <meta
+      name="viewport"
+      content="width=device-width, height=device-height, initial-scale=0.8"
+    />
+    <title>Alipin by Shamrock</title>
+    <style>
+      @font-face {
+        font-family: "futura";
+        src: url("./futura.otf") format("opentype");
+      }
+      body {
+        font-family: "futura", Sans-Serif;
+        background-color: #171727;
+        color: white;
+        user-select: none;
+      }
+      h1,
+      p {
+        margin: 0;
+      }
+      #intro {
+        text-align: center;
+      }
+      #outro {
+        display: none;
+      }
+      #lyrics-panel {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100%;
+      }
+      #lyrics {
+        font-size: 20px;
+      }
+      @keyframes fade-in {
+        from {
+          opacity: 0;
+        }
+        to {
+          opacity: 1;
+        }
+      }
+      @keyframes fade-out {
+        from {
+          opacity: 1;
+        }
+        to {
+          opacity: 0;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <audio id="sound">
+      <source src="./song.mp3" type="audio/mpeg" />
+    </audio>
+    <div id="lyrics-panel">
+      <div id="intro">
+        <p>click to continue</p>
+      </div>
+      <div id="outro">
+        <h1>Alipin</h1>
+        <p>by Shamrock</p>
+      </div>
+      <div id="lyrics"></div>
+    </div>
+  </body>
+
+  <script>
+    const lyrics = document.getElementById("lyrics");
+    const intro = document.getElementById("intro");
+    const outro = document.getElementById("outro");
+    const sound = document.getElementById("sound");
+    const seq = [
+      ["Ako'y alipin mo kahit hindi batid", 1, 5],
+      ["Aaminin ko minsan ako'y manhid", 7, 12],
+      ["Sana ay...", 14, 16],
+      ["Iyong naririnig", 17, 19],
+      ["Sayong yakap akoy nasasabik", 21, 25],
+      ["Pagkat ikaw lang ang nais makatabi", 27, 31],
+      ["Malamig man o mainit ang gabi", 33, 38],
+      ["Nais ko sanang iparating", 39, 45],
+      ["na ikaw lamang", 46, 48],
+      ["ang siyang aking...", 49, 52],
+      ["iibigin.", 56, 60]
+    ];
+
+    let i = 0;
+    function start() {
+      sound.play();
+      setTimeout(() => {
+        intro.style.display = "none";
+        const str = setInterval(() => {
+          i += 0.5;
+          seq.forEach((s) => {
+            if (s[1] === i) {
+              lyrics.style.animation = "fade-in 0.5s linear";
+              lyrics.textContent = s[0];
+            }
+            if (s[2] === i) {
+              lyrics.style.animation = "fade-out 0.5s linear forwards";
+            }
+            if (i === 61) {
+              clearInterval(str);
+              lyrics.style.display = "none";
+              outro.style.display = "block";
+              outro.style.animation = "fade-in 0.5s linear";
+            }
+          });
+        }, 500);
+      }, 3000);
+    }
+    let isStarting = false;
+    document.addEventListener("click", () => {
+      intro.style.animation = "fade-out 0.5s linear forwards";
+      if (!isStarting) {
+        isStarting = true;
+        start();
+      }
+    });
+  </script>
+</html>
